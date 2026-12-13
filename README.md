@@ -1,12 +1,34 @@
-# MindBuilder · 기록과 AI 추천을 연결한 개인 실험
+<img width="100%" src="https://raw.githubusercontent.com/EddieEom/EddieEom/7623ac8a4d1613e55ea7992ad1c06f1e0c360a4d/assets/projects/mind.svg" alt="MindBuilder">
 
-**질문과 기록을 바탕으로 다음 행동을 정리하는 앱을 실험했습니다.**
+# 내 기록으로 다음 행동을 제안하는 앱
 
-Flutter · FastAPI · PostgreSQL · OpenRouter
+질문에 대한 답변을 저장하고 규칙으로 정리한 정보를 언어 모델에 전달하는 개인 프로토타입입니다.
 
-<img src="frontend/artifacts/previews/hos.png" alt="Human OS 기존 화면 미리보기" width="340"/>
+[사용 순서](#사용-순서) · [구현 포인트](#구현-포인트) · [실행 환경](#실행-방법) · [전체 프로젝트 ↗](https://github.com/EddieEom/EddieEom/blob/main/PORTFOLIO.md)
 
-저장소에 보관된 화면 미리보기입니다.
+<p align="center">
+  <img src="frontend/artifacts/previews/hos.png" width="30%" alt="Human OS 미리보기">
+  <img src="frontend/artifacts/previews/growth.png" width="30%" alt="성장 기록 미리보기">
+  <img src="frontend/artifacts/previews/archive.png" width="30%" alt="보관함 미리보기">
+</p>
+
+*화면 테스트용 데이터가 포함된 저장소 미리보기입니다.*
+
+## 사용 순서
+
+**기록과 추천을 따라가는 순서**
+
+1. 백엔드와 Flutter 앱을 준비하고 API 주소를 맞춥니다. 아래 실행 안내에 DB 마이그레이션과 모델 설정이 있습니다.
+2. 온보딩 질문에 답한 뒤 기록과 대시보드에서 어떤 정보로 정리되는지 살펴봅니다.
+3. 추천을 볼 때는 실제 입력에 연결된 결과와 화면 테스트용 예시를 구분합니다. [화면 테스트](frontend/test/hos_page_test.dart)에서 고정 데이터 사용 범위를 확인할 수 있습니다.
+
+## 구현 포인트
+
+**AI에 어떤 정보를 전달할까?**
+
+입력과 저장, 규칙 기반 분석, 문장 생성 단계를 나눴습니다. 분류 기준을 변경할 때는 분석 규칙을, 추천의 표현을 바꿀 때는 모델 요청을 확인할 수 있습니다. 전체 흐름의 통합 검증은 진행 과제입니다.
+
+[관련 코드 · main.py](backend/app/main.py)
 
 ## 시작한 이유
 
@@ -108,7 +130,6 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-
 ### Frontend
 
 ```bash
@@ -126,4 +147,3 @@ frontend/lib/core/config/api_config.dart
 에서 개발 환경에 맞게 설정합니다.
 
 </details>
-
